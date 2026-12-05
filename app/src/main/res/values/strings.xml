@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PoliWallet</string>
+
+    <!-- Navegación inferior (D-04) -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_movements">Movimientos</string>
+    <string name="nav_budgets">Presupuestos</string>
+    <string name="nav_analytics">Análisis</string>
+    <string name="nav_more">Más</string>
+    <string name="nav_back">Regresar</string>
+
+    <!-- Pantallas placeholder (D-04) -->
+    <string name="placeholder_coming_soon">Disponible en una próxima fase</string>
+
+    <string name="home_title">Inicio</string>
+    <string name="home_placeholder_subtitle">Balance, presupuesto semanal activo y alertas recientes aparecerán aquí.</string>
+
+    <string name="budgets_title">Presupuestos</string>
+    <string name="budgets_placeholder_subtitle">Configura tu presupuesto semanal predeterminado, vista mensual y límites por categoría.</string>
+
+    <string name="analytics_title">Análisis</string>
+    <string name="analytics_placeholder_subtitle">Gráficas por periodo, recomendaciones locales por reglas y asistente con consentimiento.</string>
+
+    <string name="more_title">Más</string>
+    <string name="more_profile_title">Perfil y configuración</string>
+    <string name="more_profile_subtitle">Cuenta institucional @alumno.ipn.mx y preferencias</string>
+    <string name="more_notifications_title">Notificaciones y sincronización</string>
+    <string name="more_notifications_subtitle">Umbrales, horario de silencio y cola offline</string>
+    <string name="more_university_title">Directorio UPIICSA</string>
+    <string name="more_university_subtitle">Establecimientos y servicios administrados (solo lectura)</string>
+
+    <string name="university_title">Directorio UPIICSA</string>
+    <string name="university_placeholder_subtitle">Catálogo administrado de establecimientos cerca de UPIICSA. El alumnado consulta sin publicar ni editar.</string>
+
+    <!-- Movimientos (Step 5 completará los textos del formulario) -->
+    <string name="movements_title">Movimientos</string>
+    <string name="new_movement_title">Nuevo movimiento</string>
 </resources>
