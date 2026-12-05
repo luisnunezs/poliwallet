@@ -10,6 +10,11 @@
     <string name="nav_more">Más</string>
     <string name="nav_back">Regresar</string>
 
+    <!-- Acciones comunes -->
+    <string name="action_accept">Aceptar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save_movement">Guardar movimiento</string>
+
     <!-- Pantallas placeholder (D-04) -->
     <string name="placeholder_coming_soon">Disponible en una próxima fase</string>
 
@@ -33,7 +38,61 @@
     <string name="university_title">Directorio UPIICSA</string>
     <string name="university_placeholder_subtitle">Catálogo administrado de establecimientos cerca de UPIICSA. El alumnado consulta sin publicar ni editar.</string>
 
-    <!-- Movimientos (Step 5 completará los textos del formulario) -->
+    <!-- Lista de movimientos -->
     <string name="movements_title">Movimientos</string>
+    <string name="movements_fab_add">Nuevo movimiento</string>
+    <string name="movements_empty_title">Aún no tienes movimientos</string>
+    <string name="movements_empty_subtitle">Registra tu primer ingreso o gasto. Funciona sin conexión y queda listo para sincronizar.</string>
+    <string name="movements_empty_cta">Registrar movimiento</string>
+
+    <!-- Formulario: Nuevo movimiento -->
     <string name="new_movement_title">Nuevo movimiento</string>
+    <string name="movement_type_expense">Gasto</string>
+    <string name="movement_type_income">Ingreso</string>
+    <string name="field_amount_label">Importe</string>
+    <string name="field_amount_prefix">$</string>
+    <string name="field_amount_suffix">MXN</string>
+    <string name="field_amount_placeholder">0.00</string>
+    <string name="field_category_label">Categoría</string>
+    <string name="field_category_placeholder">Selecciona una categoría</string>
+    <string name="field_payment_method_label">Método de pago (opcional)</string>
+    <string name="field_payment_method_none">Sin especificar</string>
+    <string name="field_date_label">Fecha</string>
+    <string name="field_date_select_cd">Seleccionar fecha</string>
+    <string name="field_description_label">Descripción (opcional)</string>
+    <string name="field_description_placeholder">Ej. Comida en cafetería UPIICSA</string>
+
+    <!-- Validación (CP-01 y CP-02) -->
+    <string name="error_amount_required">Ingresa un importe</string>
+    <string name="error_amount_invalid_format">Formato de importe inválido (ej. 125.50)</string>
+    <string name="error_amount_too_large">El importe excede el límite permitido</string>
+    <string name="error_amount_must_be_positive">El importe debe ser mayor que cero</string>
+    <string name="error_category_required">Selecciona una categoría</string>
+    <string name="error_category_not_found">La categoría seleccionada no está disponible</string>
+    <string name="error_category_type_mismatch">La categoría no corresponde al tipo de movimiento</string>
+    <string name="error_unsupported_currency">Solo se admite moneda MXN</string>
+    <string name="error_save_unexpected">No se pudo guardar el movimiento. Intenta de nuevo.</string>
+
+    <!-- Categorías precargadas (system_key → string) -->
+    <string name="category_food">Comida</string>
+    <string name="category_transport">Transporte</string>
+    <string name="category_school">Escuela</string>
+    <string name="category_entertainment">Entretenimiento</string>
+    <string name="category_health">Salud</string>
+    <string name="category_other">Otros</string>
+    <string name="category_income">Ingresos</string>
+
+    <!-- Métodos de pago precargados (system_key → string) -->
+    <string name="payment_method_cash">Efectivo</string>
+    <string name="payment_method_debit_card">Tarjeta de débito</string>
+    <string name="payment_method_credit_card">Tarjeta de crédito</string>
+    <string name="payment_method_transfer">Transferencia</string>
+
+    <!-- Estados de sincronización (D-06) -->
+    <string name="sync_status_pending">Pendiente de sincronizar</string>
+    <string name="sync_status_syncing">Sincronizando</string>
+    <string name="sync_status_synced">Sincronizado</string>
+    <string name="sync_status_retryable">Reintento programado</string>
+    <string name="sync_status_failed">Error de sincronización</string>
+    <string name="sync_status_conflict">Conflicto pendiente</string>
 </resources>
