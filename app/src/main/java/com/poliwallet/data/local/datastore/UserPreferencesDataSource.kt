@@ -1,0 +1,31 @@
+package com.poliwallet.data.local.datastore
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class UserPreferencesDataSource @Inject constructor(
+    private val dataStore: DataStore<Preferences>,
+) {
+    private val lastUsedPaymentMethodKey = stringPreferencesKey("last_used_payment_method_id")
+
+    val lastUsedPaymentMethodId: Flow<String?> = dataStore.data.map { prefs ->
+        prefs[lastUsedPaymentMethodKey]
+    }
+
+    suspend fun setLastUsedPaymentMethodId(id: String?) {
+        dataStore.edit { prefs ->
+            if (id.isNullOrBlank()) {
+                prefs.remove(lastUsedPaymentMethodKey)
+            } else {
+                prefs[lastUsedPaymentMethodKey] = id
+            }
+        }
+    }
+}
