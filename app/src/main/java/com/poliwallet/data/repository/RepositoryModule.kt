@@ -2,6 +2,8 @@ package com.poliwallet.data.repository
 
 import com.poliwallet.domain.repository.BudgetRepository
 import com.poliwallet.domain.repository.CategoryRepository
+import com.poliwallet.domain.repository.NotificationEventRepository
+import com.poliwallet.domain.repository.NotificationPreferencesRepository
 import com.poliwallet.domain.repository.PaymentMethodRepository
 import com.poliwallet.domain.repository.TransactionRepository
 import com.poliwallet.domain.repository.UserPreferencesRepository
@@ -49,4 +51,16 @@ abstract class RepositoryModule {
     abstract fun bindUserPreferencesRepository(
         impl: DataStoreUserPreferencesRepository,
     ): UserPreferencesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNotificationEventRepository(
+        impl: LocalNotificationEventRepository,
+    ): NotificationEventRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNotificationPreferencesRepository(
+        impl: DataStoreNotificationPreferencesRepository,
+    ): NotificationPreferencesRepository
 }

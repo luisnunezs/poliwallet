@@ -7,6 +7,7 @@ import com.poliwallet.domain.model.CategoryType
 import com.poliwallet.domain.model.Currency
 import com.poliwallet.domain.model.SyncStatus
 import com.poliwallet.domain.model.Transaction
+import com.poliwallet.domain.notification.BudgetAlertEvaluator
 import com.poliwallet.domain.model.TransactionDetail
 import com.poliwallet.domain.model.TransactionType
 import com.poliwallet.domain.repository.CategoryRepository
@@ -81,6 +82,7 @@ class CreateTransactionUseCaseTest {
             categoryRepository = categoryRepository,
             idGenerator = IdGenerator { generatedUuid },
             clock = fixedClock,
+            budgetAlertEvaluator = BudgetAlertEvaluator { },
         )
     }
 
