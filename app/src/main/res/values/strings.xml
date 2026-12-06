@@ -127,4 +127,18 @@
     <string name="notif_budget_text_threshold">%1$s: llevas %2$d%% (%3$s de %4$s).</string>
     <string name="notif_budget_text_limit">%1$s: llegaste a tu límite (%2$s de %3$s).</string>
     <string name="notif_budget_text_exceeded">%1$s: superaste tu límite (%2$s de %3$s).</string>
+    <!-- Configuración de notificaciones (D-10) -->
+    <string name="notif_settings_title">Notificaciones</string>
+    <string name="notif_settings_alerts_title">Alertas de presupuesto</string>
+    <string name="notif_settings_alerts_subtitle">Te avisamos cuando tus gastos se acercan al límite de un presupuesto.</string>
+    <string name="notif_settings_thresholds_title">Avisar al llegar a</string>
+    <string name="notif_settings_threshold_option">%1$d%%</string>
+    <string name="notif_settings_thresholds_empty_hint">Elige al menos un porcentaje para recibir alertas.</string>
+    <string name="notif_settings_quiet_title">Horario de silencio</string>
+    <string name="notif_settings_quiet_subtitle">No se mostrarán alertas durante este horario.</string>
+    <string name="notif_settings_quiet_from">Desde</string>
+    <string name="notif_settings_quiet_to">Hasta</string>
+    <string name="notif_settings_blocked_title">Las notificaciones están bloqueadas</string>
+    <string name="notif_settings_blocked_message">Actívalas en los ajustes del sistema para recibir alertas de presupuesto.</string>
+    <string name="notif_settings_open_system">Abrir ajustes</string>
 </resources>

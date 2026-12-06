@@ -23,6 +23,7 @@ import com.poliwallet.R
 @Composable
 fun MoreScreen(
     onOpenUniversityDirectory: () -> Unit,
+    onOpenNotificationSettings: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -47,11 +48,12 @@ fun MoreScreen(
             }
             HorizontalDivider()
             ListItem(
+                modifier = Modifier.clickable(onClick = onOpenNotificationSettings),
                 supportingContent = { Text(text = stringResource(R.string.more_notifications_subtitle)) },
                 trailingContent = {
-                    Text(
-                        text = stringResource(R.string.placeholder_coming_soon),
-                        style = MaterialTheme.typography.labelMedium,
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chevron_right),
+                        contentDescription = null,
                     )
                 },
             ) {

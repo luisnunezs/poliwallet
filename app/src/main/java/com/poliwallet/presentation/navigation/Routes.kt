@@ -23,3 +23,6 @@ data object MoreRoute
 
 @Serializable
 data object UniversityRoute
+
+@Serializable
+data object NotificationSettingsRoute

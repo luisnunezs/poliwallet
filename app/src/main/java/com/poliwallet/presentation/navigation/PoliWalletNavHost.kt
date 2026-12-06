@@ -11,6 +11,7 @@ import com.poliwallet.presentation.feature.home.HomeScreen
 import com.poliwallet.presentation.feature.movements.MovementsScreen
 import com.poliwallet.presentation.feature.movements.NewMovementScreen
 import com.poliwallet.presentation.feature.profile.MoreScreen
+import com.poliwallet.presentation.feature.profile.NotificationSettingsScreen
 import com.poliwallet.presentation.feature.university.UniversityDirectoryScreen
 
 @Composable
@@ -45,10 +46,16 @@ fun PoliWalletNavHost(
         composable<MoreRoute> {
             MoreScreen(
                 onOpenUniversityDirectory = { navController.navigate(UniversityRoute) },
+                onOpenNotificationSettings = { navController.navigate(NotificationSettingsRoute) },
             )
         }
         composable<UniversityRoute> {
             UniversityDirectoryScreen(
+                onNavigateBack = { navController.popBackStack() },
+            )
+        }
+        composable<NotificationSettingsRoute> {
+            NotificationSettingsScreen(
                 onNavigateBack = { navController.popBackStack() },
             )
         }
