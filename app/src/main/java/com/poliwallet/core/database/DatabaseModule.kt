@@ -5,10 +5,12 @@ import androidx.room.Room
 import com.poliwallet.data.local.PoliWalletDatabase
 import com.poliwallet.data.local.dao.BudgetDao
 import com.poliwallet.data.local.dao.CategoryDao
+import com.poliwallet.data.local.dao.NotificationEventDao
 import com.poliwallet.data.local.dao.PaymentMethodDao
 import com.poliwallet.data.local.dao.ReceiptDao
 import com.poliwallet.data.local.dao.SyncOperationDao
 import com.poliwallet.data.local.dao.TransactionDao
+import com.poliwallet.data.local.migration.PoliWalletMigrations
 import com.poliwallet.data.local.seed.SeedDatabaseCallback
 import dagger.Module
 import dagger.Provides
@@ -33,6 +35,7 @@ object DatabaseModule {
         PoliWalletDatabase.DATABASE_NAME,
     )
         .addCallback(SeedDatabaseCallback(clock))
+        .addMigrations(*PoliWalletMigrations.ALL)
         .build()
 
     @Provides
@@ -52,4 +55,7 @@ object DatabaseModule {
 
     @Provides
     fun provideSyncOperationDao(db: PoliWalletDatabase): SyncOperationDao = db.syncOperationDao()
+
+    @Provides
+    fun provideNotificationEventDao(db: PoliWalletDatabase): NotificationEventDao = db.notificationEventDao()
 }
