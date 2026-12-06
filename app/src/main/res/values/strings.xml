@@ -95,4 +95,29 @@
     <string name="sync_status_retryable">Reintento programado</string>
     <string name="sync_status_failed">Error de sincronización</string>
     <string name="sync_status_conflict">Conflicto pendiente</string>
+    <!-- Presupuestos -->
+    <string name="budgets_fab_add">Nuevo presupuesto</string>
+    <string name="budgets_empty_title">Aún no tienes presupuestos</string>
+    <string name="budgets_empty_subtitle">Define un límite semanal o mensual, general o por categoría, y sigue cuánto llevas gastado.</string>
+    <string name="budgets_empty_cta">Crear presupuesto</string>
+    <string name="budgets_general_label">Gasto general</string>
+    <string name="budgets_category_unavailable">Categoría no disponible</string>
+    <string name="budgets_period_weekly">Semanal</string>
+    <string name="budgets_period_monthly">Mensual</string>
+    <string name="budgets_period_custom">Personalizado</string>
+    <string name="budgets_spent_of">%1$s de %2$s</string>
+    <string name="budgets_remaining">Te quedan %1$s</string>
+    <string name="budgets_exceeded_by">Excedido por %1$s</string>
+    <string name="budgets_used_percent">%1$d%% usado</string>
+    <string name="budgets_new_title">Nuevo presupuesto</string>
+    <string name="budgets_field_limit_label">Límite</string>
+    <string name="budgets_field_category_label">Aplica a</string>
+    <string name="budgets_field_period_label">Periodo</string>
+    <string name="budgets_action_create">Crear</string>
+    <string name="budgets_action_delete">Eliminar</string>
+    <string name="budgets_delete_title">¿Eliminar presupuesto?</string>
+    <string name="budgets_delete_message">Dejará de mostrarse. Tus movimientos no se borran.</string>
+    <string name="budgets_error_already_exists">Ya tienes un presupuesto con esa categoría y periodo</string>
+    <string name="budgets_error_unsupported_period">Periodo no admitido</string>
+    <string name="budgets_error_save_unexpected">No se pudo guardar el presupuesto. Intenta de nuevo.</string>
 </resources>
