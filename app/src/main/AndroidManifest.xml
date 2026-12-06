@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Fase 0/1: sin red. INTERNET se agregará en la fase de sincronización con la nube. -->
 
     <!-- Alertas locales de presupuesto (D-10). En Android 13+ se solicita en ejecución. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

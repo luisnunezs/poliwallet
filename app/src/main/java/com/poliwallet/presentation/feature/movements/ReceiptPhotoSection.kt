@@ -19,6 +19,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,48 +34,82 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.poliwallet.R
 
+/** Hardware: cámara para fotografiar el ticket, con permiso en tiempo de ejecución (CP de permisos). */
 @Composable
 fun ReceiptPhotoSection(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var photo by rememberSaveable { mutableStateOf<Bitmap?>(null) }
     var permissionDenied by rememberSaveable { mutableStateOf(false) }
 
-    val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
-        if (bitmap != null) photo = bitmap
+    // Formulario nuevo: se descarta cualquier borrador anterior
+    LaunchedEffect(Unit) {
+        if (photo == null) ReceiptPhotoStore.clearDraft(context)
     }
-    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+
+    val cameraLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.TakePicturePreview(),
+    ) { bitmap ->
+        if (bitmap != null) {
+            photo = bitmap
+            ReceiptPhotoStore.saveDraft(context, bitmap)
+        }
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
         permissionDenied = !granted
         if (granted) cameraLauncher.launch(null)
     }
 
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         OutlinedButton(
             onClick = {
-                val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                        PackageManager.PERMISSION_GRANTED
+                val granted = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.CAMERA,
+                ) == PackageManager.PERMISSION_GRANTED
                 if (granted) cameraLauncher.launch(null) else permissionLauncher.launch(Manifest.permission.CAMERA)
             },
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(stringResource(if (photo == null) R.string.receipt_take_photo else R.string.receipt_retake_photo))
+            Text(
+                text = stringResource(
+                    if (photo == null) R.string.receipt_take_photo else R.string.receipt_retake_photo,
+                ),
+            )
         }
+
         if (permissionDenied) {
             Text(
                 text = stringResource(R.string.receipt_permission_denied),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
             )
-            TextButton(onClick = {
-                context.startActivity(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
-                )
-            }) { Text(stringResource(R.string.receipt_open_settings)) }
+            TextButton(
+                onClick = {
+                    val intent = Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", context.packageName, null),
+                    )
+                    context.startActivity(intent)
+                },
+            ) {
+                Text(text = stringResource(R.string.receipt_open_settings))
+            }
         }
+
         photo?.let { bitmap ->
             Image(
                 bitmap = bitmap.asImageBitmap(),
                 contentDescription = stringResource(R.string.receipt_photo_description),
-                modifier = Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(12.dp)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(180.dp)
+                    .clip(RoundedCornerShape(12.dp)),
                 contentScale = ContentScale.Crop,
             )
         }

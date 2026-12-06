@@ -1,5 +1,6 @@
 package com.poliwallet.presentation.feature.movements
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,21 +18,31 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -57,11 +68,66 @@ fun MovementsScreen(
     viewModel: MovementsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val pendingCount by viewModel.pendingCount.collectAsStateWithLifecycle()
+    val isSyncing by viewModel.isSyncing.collectAsStateWithLifecycle()
+    val message by viewModel.message.collectAsStateWithLifecycle()
+
+    var selectedItem by remember { mutableStateOf<MovementItemUi?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
+
+    LaunchedEffect(message) {
+        val current = message ?: return@LaunchedEffect
+        val text = when (current) {
+            is MovementsMessage.SyncResult -> when {
+                current.failed == 0 && current.synced == 0 -> context.getString(R.string.sync_nothing_pending)
+                current.failed == 0 -> context.getString(R.string.sync_result_ok, current.synced)
+                else -> context.getString(
+                    R.string.sync_result_failed,
+                    current.synced,
+                    current.failed,
+                    current.error.orEmpty(),
+                )
+            }
+            is MovementsMessage.SyncError -> context.getString(R.string.sync_result_error, current.error)
+            MovementsMessage.Deleted -> context.getString(R.string.movement_deleted)
+        }
+        snackbarHostState.showSnackbar(text)
+        viewModel.onMessageShown()
+    }
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text(text = stringResource(R.string.movements_title)) })
+            TopAppBar(
+                title = { Text(text = stringResource(R.string.movements_title)) },
+                actions = {
+                    if (isSyncing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier
+                                .padding(end = 16.dp)
+                                .size(24.dp),
+                            strokeWidth = 2.dp,
+                        )
+                    } else {
+                        IconButton(onClick = viewModel::onSyncClick) {
+                            BadgedBox(
+                                badge = {
+                                    if (pendingCount > 0) {
+                                        Badge { Text(text = pendingCount.toString()) }
+                                    }
+                                },
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_sync),
+                                    contentDescription = stringResource(R.string.sync_now),
+                                )
+                            }
+                        }
+                    }
+                },
+            )
         },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onNewMovementClick,
@@ -110,11 +176,26 @@ fun MovementsScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     items(items = state.items, key = { it.id }) { item ->
-                        MovementCard(item = item)
+                        MovementCard(
+                            item = item,
+                            modifier = Modifier.clickable { selectedItem = item },
+                        )
                     }
                 }
             }
         }
+    }
+
+    // Detalle del movimiento al tocar una tarjeta
+    selectedItem?.let { item ->
+        MovementDetailDialog(
+            item = item,
+            onDismiss = { selectedItem = null },
+            onDelete = {
+                selectedItem = null
+                viewModel.onDeleteConfirmed(item.id)
+            },
+        )
     }
 }
 

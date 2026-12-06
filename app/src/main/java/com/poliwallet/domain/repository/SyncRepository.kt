@@ -1,15 +1,13 @@
 package com.poliwallet.domain.repository
 
+import com.poliwallet.domain.model.SyncReport
 import kotlinx.coroutines.flow.Flow
 
 /**
- * CONTRATO FUTURO (fase de sincronización: WorkManager + Supabase). Sin implementación en la fase 0/1.
+ * Sincronización de la cola outbox (`sync_operations`) con la nube (D-06, D-08).
  *
- * Reglas del SDD (D-06, D-08):
- * - El worker procesa `sync_operations` solo con conectividad, de forma reintentable y con backoff.
- * - Upserts idempotentes por `operation_id`; una operación SYNCED no se vuelve a ejecutar.
- * - SYNCED solo tras confirmación del servidor. Los conflictos se detectan con `version`/`updated_at`
- *   (no se aplica "última escritura gana" de forma silenciosa).
+ * - Upserts idempotentes por UUID; una operación SYNCED no se vuelve a ejecutar.
+ * - SYNCED solo tras confirmación del servidor; un fallo deja la operación en FAILED_RETRYABLE.
  */
 interface SyncRepository {
 
@@ -18,4 +16,7 @@ interface SyncRepository {
 
     /** Encola una sincronización (la ejecución real depende de la conectividad). */
     suspend fun requestSync()
+
+    /** Ejecuta la sincronización ahora y devuelve el resultado. */
+    suspend fun syncNow(): SyncReport
 }

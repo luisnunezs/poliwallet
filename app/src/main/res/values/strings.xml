@@ -146,4 +146,58 @@
     <string name="receipt_permission_denied">Sin permiso de cámara no podemos fotografiar tu ticket. Puedes habilitarlo en Ajustes.</string>
     <string name="receipt_open_settings">Abrir ajustes</string>
     <string name="receipt_photo_description">Foto del ticket</string>
+    <!-- Detalle de movimiento -->
+    <string name="detail_close">Cerrar</string>
+    <string name="detail_delete">Eliminar</string>
+    <string name="detail_delete_title">¿Eliminar movimiento?</string>
+    <string name="detail_delete_message">Se quitará de tu lista y de tus presupuestos. El cambio también se sincronizará con la nube.</string>
+    <string name="detail_type">Tipo</string>
+    <string name="detail_payment_method">Método de pago</string>
+    <string name="detail_description">Descripción</string>
+    <string name="detail_no_description">Sin descripción</string>
+    <string name="detail_sync_status">Estado de sincronización</string>
+    <string name="detail_receipt">Ticket</string>
+    <string name="detail_no_receipt">Sin foto del ticket</string>
+    <string name="movement_deleted">Movimiento eliminado</string>
+
+    <!-- Sincronización manual -->
+    <string name="sync_now">Sincronizar ahora</string>
+    <string name="sync_nothing_pending">No hay cambios pendientes de sincronizar</string>
+    <string name="sync_result_ok">%1$d movimiento(s) sincronizado(s) con la nube</string>
+    <string name="sync_result_failed">Sincronizados: %1$d · Fallidos: %2$d. Error: %3$s</string>
+    <string name="sync_result_error">No se pudo sincronizar: %1$s</string>
+
+    <!-- Inicio -->
+    <string name="home_balance_label">Balance del mes</string>
+    <string name="home_month_income">Ingresos del mes</string>
+    <string name="home_month_expense">Gastos del mes</string>
+    <string name="home_week_expense">Gastado esta semana</string>
+    <string name="home_recent_title">Últimos movimientos</string>
+    <string name="home_recent_empty">Aún no registras movimientos. Ve a Movimientos y toca \"Nuevo movimiento\".</string>
+
+    <!-- Análisis -->
+    <string name="analytics_period_week">Esta semana</string>
+    <string name="analytics_period_month">Este mes</string>
+    <string name="analytics_total_expense">Gastos</string>
+    <string name="analytics_total_income">Ingresos</string>
+    <string name="analytics_by_category">Gasto por categoría</string>
+    <string name="analytics_empty">No hay gastos en este periodo.</string>
+    <string name="analytics_tip_top_category">Tu mayor gasto es %1$s (%2$d%%). Revisa si puedes reducirlo para cuidar tu presupuesto.</string>
+    <string name="analytics_category_amount">%1$s · %2$d%%</string>
+    <!-- Roles de usuario -->
+    <string name="role_student">Estudiante</string>
+    <string name="role_admin">Administrador</string>
+    <string name="role_admin_access">Acceso administrador</string>
+    <string name="role_exit_admin">Salir</string>
+    <string name="role_pin_label">PIN de administrador</string>
+    <string name="role_pin_error">PIN incorrecto. Acceso denegado.</string>
+    <string name="role_current">Rol actual: %1$s</string>
+
+    <!-- Directorio UPIICSA -->
+    <string name="directory_add">Agregar lugar</string>
+    <string name="directory_field_name">Nombre del lugar</string>
+    <string name="directory_field_description">Descripción (opcional)</string>
+    <string name="directory_save">Guardar</string>
+    <string name="directory_readonly_notice">Modo estudiante: el directorio es de solo lectura. Solo un administrador puede agregar o quitar lugares.</string>
+    <string name="directory_admin_notice">Modo administrador: puedes agregar y quitar lugares del directorio.</string>
 </resources>

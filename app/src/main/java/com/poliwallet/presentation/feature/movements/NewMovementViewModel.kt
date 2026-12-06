@@ -53,6 +53,10 @@ class NewMovementViewModel @Inject constructor(
     private val clock: Clock,
 ) : ViewModel() {
 
+    /** UUID del último movimiento guardado (para asociarle la foto del ticket). */
+    var lastSavedTransactionId: String? = null
+        private set
+
     private data class FormFields(
         val type: TransactionType,
         val amountText: String,
@@ -255,6 +259,7 @@ class NewMovementViewModel @Inject constructor(
             try {
                 when (val result = createTransaction(command)) {
                     is CreateTransactionResult.Success -> {
+                        lastSavedTransactionId = result.transaction.id
                         saveLastUsedPaymentMethod(command.paymentMethodId)
                         transientState.update { it.copy(isSaving = false, saved = true) }
                     }

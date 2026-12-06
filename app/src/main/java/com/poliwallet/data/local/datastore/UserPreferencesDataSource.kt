@@ -14,6 +14,7 @@ class UserPreferencesDataSource @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) {
     private val lastUsedPaymentMethodKey = stringPreferencesKey("last_used_payment_method_id")
+    private val userRoleKey = stringPreferencesKey("user_role")
 
     val lastUsedPaymentMethodId: Flow<String?> = dataStore.data.map { prefs ->
         prefs[lastUsedPaymentMethodKey]
@@ -26,6 +27,16 @@ class UserPreferencesDataSource @Inject constructor(
             } else {
                 prefs[lastUsedPaymentMethodKey] = id
             }
+        }
+    }
+
+    val userRole: Flow<String?> = dataStore.data.map { prefs ->
+        prefs[userRoleKey]
+    }
+
+    suspend fun setUserRole(role: String) {
+        dataStore.edit { prefs ->
+            prefs[userRoleKey] = role
         }
     }
 }
