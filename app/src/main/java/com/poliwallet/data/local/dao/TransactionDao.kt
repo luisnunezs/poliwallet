@@ -6,6 +6,7 @@ import androidx.room.Embedded
 import androidx.room.Query
 import androidx.room.Upsert
 import com.poliwallet.data.local.entity.FinancialTransactionEntity
+import com.poliwallet.domain.model.SyncStatus
 import kotlinx.coroutines.flow.Flow
 
 data class TransactionDetailRow(
@@ -68,4 +69,12 @@ interface TransactionDao {
 
     @Query("SELECT COUNT(*) FROM financial_transactions WHERE deleted_at IS NULL")
     suspend fun countActive(): Int
+
+    // ---- Nuevos: usados por SyncManager para la sincronización con la nube ----
+
+    @Query("SELECT * FROM financial_transactions WHERE id = :id")
+    suspend fun getById(id: String): FinancialTransactionEntity?
+
+    @Query("UPDATE financial_transactions SET sync_status = :status WHERE id = :id")
+    suspend fun updateSyncStatus(id: String, status: SyncStatus)
 }

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -30,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -215,24 +217,32 @@ private fun MovementCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
-                if (item.syncStatus != SyncStatus.SYNCED) {
-                    AssistChip(
-                        onClick = {},
-                        leadingIcon = {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_sync),
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        },
-                        label = {
-                            Text(
-                                text = stringResource(CatalogLabels.syncStatusLabelRes(item.syncStatus)),
-                                style = MaterialTheme.typography.labelMedium,
-                            )
-                        },
-                    )
+                val chipColor = if (item.syncStatus == SyncStatus.SYNCED) {
+                    Color(0xFF2E7D32)
+                } else {
+                    Color(0xFFEF6C00)
                 }
+
+                AssistChip(
+                    onClick = {},
+                    colors = AssistChipDefaults.assistChipColors(
+                        labelColor = chipColor,
+                        leadingIconContentColor = chipColor,
+                    ),
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_sync),
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    },
+                    label = {
+                        Text(
+                            text = stringResource(CatalogLabels.syncStatusLabelRes(item.syncStatus)),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    },
+                )
             }
         }
     }
