@@ -141,4 +141,9 @@
     <string name="notif_settings_blocked_title">Las notificaciones están bloqueadas</string>
     <string name="notif_settings_blocked_message">Actívalas en los ajustes del sistema para recibir alertas de presupuesto.</string>
     <string name="notif_settings_open_system">Abrir ajustes</string>
+    <string name="receipt_take_photo">Tomar foto del ticket</string>
+    <string name="receipt_retake_photo">Volver a tomar foto</string>
+    <string name="receipt_permission_denied">Sin permiso de cámara no podemos fotografiar tu ticket. Puedes habilitarlo en Ajustes.</string>
+    <string name="receipt_open_settings">Abrir ajustes</string>
+    <string name="receipt_photo_description">Foto del ticket</string>
 </resources>

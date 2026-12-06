@@ -22,4 +22,10 @@ interface SyncOperationDao {
 
     @Query("SELECT * FROM sync_operations ORDER BY created_at ASC")
     suspend fun getAll(): List<SyncOperationEntity>
+
+    @Query("SELECT * FROM sync_operations WHERE status IN ('PENDING', 'FAILED_RETRYABLE') ORDER BY created_at ASC")
+    suspend fun getPendingForSync(): List<SyncOperationEntity>
+
+    @Query("UPDATE sync_operations SET status = :status, attempts = attempts + 1, last_error = :error WHERE operation_id = :operationId")
+    suspend fun updateStatus(operationId: String, status: SyncStatus, error: String?)
 }

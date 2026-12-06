@@ -271,6 +271,9 @@ fun NewMovementScreen(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             )
 
+            // Hardware: foto del ticket con la cámara (permiso en tiempo de ejecución)
+            ReceiptPhotoSection()
+
             uiState.generalErrorRes?.let { errorRes ->
                 Text(
                     text = stringResource(errorRes),
