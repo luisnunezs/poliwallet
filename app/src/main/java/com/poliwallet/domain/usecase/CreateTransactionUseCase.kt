@@ -4,11 +4,14 @@ import com.poliwallet.domain.common.IdGenerator
 import com.poliwallet.domain.model.Currency
 import com.poliwallet.domain.model.SyncStatus
 import com.poliwallet.domain.model.Transaction
+import com.poliwallet.domain.model.TransactionType
 import com.poliwallet.domain.model.toCategoryType
+import com.poliwallet.domain.notification.BudgetAlertEvaluator
 import com.poliwallet.domain.repository.CategoryRepository
 import com.poliwallet.domain.repository.TransactionRepository
 import com.poliwallet.domain.validation.TransactionValidationError
 import com.poliwallet.domain.validation.TransactionValidator
+import kotlinx.coroutines.CancellationException
 import java.time.Clock
 import javax.inject.Inject
 
@@ -19,12 +22,15 @@ import javax.inject.Inject
  * 2. Si hay errores, no persiste nada y devuelve [CreateTransactionResult.Invalid].
  * 3. Si es válido, genera un UUID local y guarda el movimiento con estado PENDING. El repositorio
  *    escribe el movimiento y la operación outbox en una sola transacción.
+ * 4. Si es un gasto, evalúa las alertas de presupuesto (D-10). Un fallo en las alertas nunca
+ *    invalida un movimiento ya guardado.
  */
 class CreateTransactionUseCase @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val categoryRepository: CategoryRepository,
     private val idGenerator: IdGenerator,
     private val clock: Clock,
+    private val budgetAlertEvaluator: BudgetAlertEvaluator,
 ) {
 
     suspend operator fun invoke(command: CreateTransactionCommand): CreateTransactionResult {
@@ -61,6 +67,16 @@ class CreateTransactionUseCase @Inject constructor(
             syncStatus = SyncStatus.PENDING,
         )
         transactionRepository.save(transaction)
+
+        if (transaction.type == TransactionType.EXPENSE) {
+            try {
+                budgetAlertEvaluator.evaluate(transaction.categoryId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Las alertas son secundarias: el movimiento ya quedó guardado.
+            }
+        }
         return CreateTransactionResult.Success(transaction)
     }
 }

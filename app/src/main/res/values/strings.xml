@@ -120,4 +120,11 @@
     <string name="budgets_error_already_exists">Ya tienes un presupuesto con esa categoría y periodo</string>
     <string name="budgets_error_unsupported_period">Periodo no admitido</string>
     <string name="budgets_error_save_unexpected">No se pudo guardar el presupuesto. Intenta de nuevo.</string>
+    <!-- Notificaciones de presupuesto (D-10) -->
+    <string name="notif_channel_budget_name">Alertas de presupuesto</string>
+    <string name="notif_channel_budget_description">Avisos cuando te acercas o superas el límite de un presupuesto.</string>
+    <string name="notif_budget_title">Alerta de presupuesto</string>
+    <string name="notif_budget_text_threshold">%1$s: llevas %2$d%% (%3$s de %4$s).</string>
+    <string name="notif_budget_text_limit">%1$s: llegaste a tu límite (%2$s de %3$s).</string>
+    <string name="notif_budget_text_exceeded">%1$s: superaste tu límite (%2$s de %3$s).</string>
 </resources>
